@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Citizen Services Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="portal">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>Citizen Services Portal</h1>
+    <p>Lodge complaints, track requests, and access public services online</p>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('lodge')">Lodge Complaint</button>
+    <button class="tab" onclick="switchTab('track')">Track My Cases</button>
+    <button class="tab" onclick="switchTab('services')">Public Services</button>
+  </div>
+
+  <!-- Lodge Complaint -->
+  <div id="lodge" class="section active">
+    <div class="card">
+      <div class="row">
+        <div class="field">
+          <span class="label">First name</span>
+          <input type="text" id="fname" placeholder="Thabo" />
+        </div>
+        <div class="field">
+          <span class="label">Last name</span>
+          <input type="text" id="lname" placeholder="Mokoena" />
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <span class="label">ID number</span>
+          <input type="text" id="idnum" placeholder="9001015800081" />
+        </div>
+        <div class="field">
+          <span class="label">Contact number</span>
+          <input type="text" id="contact" placeholder="071 234 5678" />
+        </div>
+      </div>
+      <div class="field">
+        <span class="label">Email address</span>
+        <input type="email" id="email" placeholder="thabo@email.co.za" />
+      </div>
+      <div class="field">
+        <span class="label">Category of complaint</span>
+        <select id="category">
+          <option>-- Select category --</option>
+          <option>Telecommunications — Signal / Coverage</option>
+          <option>Internet Service Provider</option>
+          <option>Broadcasting / DSTV</option>
+          <option>Billing Dispute</option>
+          <option>Consumer Rights Violation</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <span class="label">Service provider</span>
+        <select id="provider">
+          <option>-- Select provider --</option>
+          <option>MTN</option>
+          <option>Vodacom</option>
+          <option>Cell C</option>
+          <option>Telkom</option>
+          <option>Rain</option>
+          <option>MultiChoice / DSTV</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <span class="label">Describe your complaint</span>
+        <textarea id="description" placeholder="Please provide as much detail as possible about your issue..."></textarea>
+      </div>
+      <button class="btn" onclick="submitComplaint()">Submit complaint</button>
+      <div class="success-box" id="success">
+        <p>✔ Complaint submitted successfully</p>
+        <div class="ref" id="refnum"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Track Cases -->
+  <div id="track" class="section">
+    <div class="status-grid">
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-lbl">Total cases</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1</div>
+        <div class="stat-lbl">In progress</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1</div>
+        <div class="stat-lbl">Resolved</div>
+      </div>
+    </div>
+    <div class="card" id="complaint-list">
+      <div class="complaint-item">
+        <div class="complaint-info">
+          <div class="complaint-title">No signal for 4 days — Soweto area</div>
+          <div class="complaint-meta">REF-2024-0091 · MTN · Submitted 12 Mar 2024</div>
+        </div>
+        <span class="badge open">Open</span>
+      </div>
+      <div class="complaint-item">
+        <div class="complaint-info">
+          <div class="complaint-title">Overcharged on monthly data bundle</div>
+          <div class="complaint-meta">REF-2024-0067 · Vodacom · Submitted 28 Feb 2024</div>
+        </div>
+        <span class="badge progress">In progress</span>
+      </div>
+      <div class="complaint-item">
+        <div class="complaint-info">
+          <div class="complaint-title">DSTV signal loss during load shedding</div>
+          <div class="complaint-meta">REF-2024-0043 · MultiChoice · Submitted 10 Feb 2024</div>
+        </div>
+        <span class="badge resolved">Resolved</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Public Services -->
+  <div id="services" class="section">
+    <div class="card">
+      <div class="services-grid">
+        <div class="service-item">
+          <h3>Spectrum licensing</h3>
+          <p>Apply for radio frequency licenses</p>
+        </div>
+        <div class="service-item">
+          <h3>Broadcasting license</h3>
+          <p>Apply for broadcast permissions</p>
+        </div>
+        <div class="service-item">
+          <h3>Type approval</h3>
+          <p>Get approval for electronic devices</p>
+        </div>
+        <div class="service-item">
+          <h3>Consumer advisory</h3>
+          <p>Know your rights as a consumer</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
